@@ -1,5 +1,15 @@
 # FastFood.ma – Étape 1
 
+## Partie 4 : GraphFrames
+
+Exécuter `powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 4` après la Partie 3.
+La version est exactement `graphframes:graphframes:0.8.3-spark3.5-s_2.12`.
+Pour cette ancienne version, AQE est désactivé et le Driver utilise 2 Go ; les composantes
+connexes prennent un checkpoint à chaque itération dans MinIO. Les résultats sont contrôlés
+par union-find pour les composantes et par groupBy pour aggregateMessages. La recommandation
+exclut les restaurants déjà visités. `evidence/partie4_resultats.json` contient tous les top 10,
+les motifs, la comparaison PageRank/top RDD et le CA de chaque restaurant.
+
 ## Partie 3 : SQL, DataFrames et Parquet
 
 Exécuter `powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 3` après la Partie 2.

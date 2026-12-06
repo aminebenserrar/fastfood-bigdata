@@ -8,7 +8,7 @@ ROOT=Path('/opt/project')
 EVIDENCE=ROOT/'evidence'
 LAKE='s3a://lake'
 
-def session(part):
+def session(part, driver_memory='1g'):
     from pyspark.sql import SparkSession
     (ROOT/'runtime/spark-events').mkdir(parents=True,exist_ok=True)
     jars=','.join(str(p) for p in sorted(Path('/opt/extra-jars').glob('*.jar')))
@@ -16,7 +16,7 @@ def session(part):
         .master('spark://spark-master:7077')
         .config('spark.driver.host','jupyter').config('spark.driver.bindAddress','0.0.0.0')
         .config('spark.cores.max','2').config('spark.executor.cores','1')
-        .config('spark.executor.memory','768m').config('spark.driver.memory','1g')
+        .config('spark.executor.memory','768m').config('spark.driver.memory',driver_memory)
         .config('spark.jars',jars).config('spark.sql.shuffle.partitions','4')
         .config('spark.sql.session.timeZone','UTC')
         .config('spark.eventLog.enabled','true').config('spark.eventLog.dir','file:/opt/project/runtime/spark-events')

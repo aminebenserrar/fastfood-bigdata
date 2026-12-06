@@ -1,0 +1,31 @@
+Application : app-20261206142846-0004
+Sommets : 4102 | Aretes : 14418
+Composantes connexes : 1 | Plus grande : 4102
+Oracle union-find : True
+
+Top 10 PageRank (resetProbability=0.15, maxIter=10)
+ 1. R-192    Tanger       13.704385
+ 2. R-017    Casablanca   13.332311
+ 3. R-042    Casablanca   13.190569
+ 4. R-050    Casablanca   12.930583
+ 5. R-132    Marrakech    12.782144
+ 6. R-160    Tanger       12.754711
+ 7. R-043    Casablanca   12.662578
+ 8. R-067    Rabat        12.486333
+ 9. R-153    Tanger       12.183452
+10. R-197    Tanger       12.168531
+
+Top 10 restaurants / clients distincts
+R-160: 101
+R-043: 96
+R-192: 95
+R-017: 92
+R-042: 90
+R-012: 89
+R-194: 88
+R-163: 87
+R-177: 87
+R-067: 86
+
+aggregateMessages == groupBy : True
+Recommandation : {'customer': 'C-00001', 'category': 'burger', 'restaurant': 'R-050', 'already_visited': False}

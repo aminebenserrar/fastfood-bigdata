@@ -1,0 +1,1031 @@
+{
+  "app_id": "app-20261206142846-0004",
+  "vertices": 4102,
+  "edges": 14418,
+  "top10_inDegrees": [
+    {
+      "id": "R-160",
+      "inDegree": 101
+    },
+    {
+      "id": "R-043",
+      "inDegree": 96
+    },
+    {
+      "id": "R-192",
+      "inDegree": 95
+    },
+    {
+      "id": "R-017",
+      "inDegree": 92
+    },
+    {
+      "id": "R-042",
+      "inDegree": 90
+    },
+    {
+      "id": "R-012",
+      "inDegree": 89
+    },
+    {
+      "id": "R-194",
+      "inDegree": 88
+    },
+    {
+      "id": "R-163",
+      "inDegree": 87
+    },
+    {
+      "id": "R-177",
+      "inDegree": 87
+    },
+    {
+      "id": "R-067",
+      "inDegree": 86
+    }
+  ],
+  "top10_outDegrees": [
+    {
+      "id": "C-00495",
+      "outDegree": 12
+    },
+    {
+      "id": "C-01028",
+      "outDegree": 12
+    },
+    {
+      "id": "C-01415",
+      "outDegree": 11
+    },
+    {
+      "id": "C-02870",
+      "outDegree": 11
+    },
+    {
+      "id": "C-02954",
+      "outDegree": 11
+    },
+    {
+      "id": "C-00284",
+      "outDegree": 10
+    },
+    {
+      "id": "C-00329",
+      "outDegree": 10
+    },
+    {
+      "id": "C-00620",
+      "outDegree": 10
+    },
+    {
+      "id": "C-00854",
+      "outDegree": 10
+    },
+    {
+      "id": "C-01751",
+      "outDegree": 10
+    }
+  ],
+  "top10_PageRank": [
+    {
+      "id": "R-192",
+      "type": "restaurant",
+      "city": "Tanger",
+      "category": "tacos",
+      "pagerank": 13.704385015044377
+    },
+    {
+      "id": "R-017",
+      "type": "restaurant",
+      "city": "Casablanca",
+      "category": "tacos",
+      "pagerank": 13.332311179107268
+    },
+    {
+      "id": "R-042",
+      "type": "restaurant",
+      "city": "Casablanca",
+      "category": "tacos",
+      "pagerank": 13.190568765416945
+    },
+    {
+      "id": "R-050",
+      "type": "restaurant",
+      "city": "Casablanca",
+      "category": "burger",
+      "pagerank": 12.930583338200737
+    },
+    {
+      "id": "R-132",
+      "type": "restaurant",
+      "city": "Marrakech",
+      "category": "tacos",
+      "pagerank": 12.782143765011883
+    },
+    {
+      "id": "R-160",
+      "type": "restaurant",
+      "city": "Tanger",
+      "category": "burger",
+      "pagerank": 12.754710843319176
+    },
+    {
+      "id": "R-043",
+      "type": "restaurant",
+      "city": "Casablanca",
+      "category": "sushi",
+      "pagerank": 12.662578274420472
+    },
+    {
+      "id": "R-067",
+      "type": "restaurant",
+      "city": "Rabat",
+      "category": "tacos",
+      "pagerank": 12.486332773187108
+    },
+    {
+      "id": "R-153",
+      "type": "restaurant",
+      "city": "Tanger",
+      "category": "sushi",
+      "pagerank": 12.183451615511979
+    },
+    {
+      "id": "R-197",
+      "type": "restaurant",
+      "city": "Tanger",
+      "category": "tacos",
+      "pagerank": 12.16853136143932
+    }
+  ],
+  "components": 1,
+  "largest_component": 4102,
+  "components_oracle_verified": true,
+  "motifs": [
+    {
+      "customer": "C-00001",
+      "r1": "R-005",
+      "r2": "R-040",
+      "category": "burger"
+    },
+    {
+      "customer": "C-00005",
+      "r1": "R-006",
+      "r2": "R-041",
+      "category": "pizza"
+    },
+    {
+      "customer": "C-00006",
+      "r1": "R-004",
+      "r2": "R-044",
+      "category": "marocain"
+    },
+    {
+      "customer": "C-00007",
+      "r1": "R-024",
+      "r2": "R-039",
+      "category": "marocain"
+    },
+    {
+      "customer": "C-00009",
+      "r1": "R-003",
+      "r2": "R-033",
+      "category": "sushi"
+    }
+  ],
+  "recommendation": {
+    "customer": "C-00001",
+    "category": "burger",
+    "restaurant": "R-050",
+    "already_visited": false
+  },
+  "aggregateMessages": [
+    {
+      "id": "R-001",
+      "ca_cents": 1129483
+    },
+    {
+      "id": "R-002",
+      "ca_cents": 1179600
+    },
+    {
+      "id": "R-003",
+      "ca_cents": 1227453
+    },
+    {
+      "id": "R-004",
+      "ca_cents": 1388897
+    },
+    {
+      "id": "R-005",
+      "ca_cents": 1269533
+    },
+    {
+      "id": "R-006",
+      "ca_cents": 1288286
+    },
+    {
+      "id": "R-007",
+      "ca_cents": 1264163
+    },
+    {
+      "id": "R-008",
+      "ca_cents": 1256282
+    },
+    {
+      "id": "R-009",
+      "ca_cents": 1099211
+    },
+    {
+      "id": "R-010",
+      "ca_cents": 1240685
+    },
+    {
+      "id": "R-011",
+      "ca_cents": 1268992
+    },
+    {
+      "id": "R-012",
+      "ca_cents": 1623091
+    },
+    {
+      "id": "R-013",
+      "ca_cents": 1588080
+    },
+    {
+      "id": "R-014",
+      "ca_cents": 1224147
+    },
+    {
+      "id": "R-015",
+      "ca_cents": 1052848
+    },
+    {
+      "id": "R-016",
+      "ca_cents": 1101537
+    },
+    {
+      "id": "R-017",
+      "ca_cents": 1707612
+    },
+    {
+      "id": "R-018",
+      "ca_cents": 1040931
+    },
+    {
+      "id": "R-019",
+      "ca_cents": 1178919
+    },
+    {
+      "id": "R-020",
+      "ca_cents": 1119935
+    },
+    {
+      "id": "R-021",
+      "ca_cents": 1220145
+    },
+    {
+      "id": "R-022",
+      "ca_cents": 1467533
+    },
+    {
+      "id": "R-023",
+      "ca_cents": 944366
+    },
+    {
+      "id": "R-024",
+      "ca_cents": 1320173
+    },
+    {
+      "id": "R-025",
+      "ca_cents": 1201637
+    },
+    {
+      "id": "R-026",
+      "ca_cents": 1167045
+    },
+    {
+      "id": "R-027",
+      "ca_cents": 1115106
+    },
+    {
+      "id": "R-028",
+      "ca_cents": 1104934
+    },
+    {
+      "id": "R-029",
+      "ca_cents": 1038899
+    },
+    {
+      "id": "R-030",
+      "ca_cents": 1246705
+    },
+    {
+      "id": "R-031",
+      "ca_cents": 943558
+    },
+    {
+      "id": "R-032",
+      "ca_cents": 1520533
+    },
+    {
+      "id": "R-033",
+      "ca_cents": 1539446
+    },
+    {
+      "id": "R-034",
+      "ca_cents": 1315606
+    },
+    {
+      "id": "R-035",
+      "ca_cents": 1114837
+    },
+    {
+      "id": "R-036",
+      "ca_cents": 1463787
+    },
+    {
+      "id": "R-037",
+      "ca_cents": 1264787
+    },
+    {
+      "id": "R-038",
+      "ca_cents": 1327010
+    },
+    {
+      "id": "R-039",
+      "ca_cents": 1378428
+    },
+    {
+      "id": "R-040",
+      "ca_cents": 1477789
+    },
+    {
+      "id": "R-041",
+      "ca_cents": 1373088
+    },
+    {
+      "id": "R-042",
+      "ca_cents": 1599823
+    },
+    {
+      "id": "R-043",
+      "ca_cents": 1747258
+    },
+    {
+      "id": "R-044",
+      "ca_cents": 1195980
+    },
+    {
+      "id": "R-045",
+      "ca_cents": 1320004
+    },
+    {
+      "id": "R-046",
+      "ca_cents": 1479745
+    },
+    {
+      "id": "R-047",
+      "ca_cents": 1243705
+    },
+    {
+      "id": "R-048",
+      "ca_cents": 1236528
+    },
+    {
+      "id": "R-049",
+      "ca_cents": 1274302
+    },
+    {
+      "id": "R-050",
+      "ca_cents": 1479940
+    },
+    {
+      "id": "R-051",
+      "ca_cents": 1391675
+    },
+    {
+      "id": "R-052",
+      "ca_cents": 1317755
+    },
+    {
+      "id": "R-053",
+      "ca_cents": 1439507
+    },
+    {
+      "id": "R-054",
+      "ca_cents": 1154072
+    },
+    {
+      "id": "R-055",
+      "ca_cents": 1395227
+    },
+    {
+      "id": "R-056",
+      "ca_cents": 1447989
+    },
+    {
+      "id": "R-057",
+      "ca_cents": 1056745
+    },
+    {
+      "id": "R-058",
+      "ca_cents": 1107306
+    },
+    {
+      "id": "R-059",
+      "ca_cents": 1181567
+    },
+    {
+      "id": "R-060",
+      "ca_cents": 1122309
+    },
+    {
+      "id": "R-061",
+      "ca_cents": 1167023
+    },
+    {
+      "id": "R-062",
+      "ca_cents": 1249534
+    },
+    {
+      "id": "R-063",
+      "ca_cents": 1374745
+    },
+    {
+      "id": "R-064",
+      "ca_cents": 1567888
+    },
+    {
+      "id": "R-065",
+      "ca_cents": 1172873
+    },
+    {
+      "id": "R-066",
+      "ca_cents": 1161568
+    },
+    {
+      "id": "R-067",
+      "ca_cents": 1424375
+    },
+    {
+      "id": "R-068",
+      "ca_cents": 1182137
+    },
+    {
+      "id": "R-069",
+      "ca_cents": 1227293
+    },
+    {
+      "id": "R-070",
+      "ca_cents": 1364861
+    },
+    {
+      "id": "R-071",
+      "ca_cents": 1190338
+    },
+    {
+      "id": "R-072",
+      "ca_cents": 1223642
+    },
+    {
+      "id": "R-073",
+      "ca_cents": 1122063
+    },
+    {
+      "id": "R-074",
+      "ca_cents": 1246422
+    },
+    {
+      "id": "R-075",
+      "ca_cents": 1472264
+    },
+    {
+      "id": "R-076",
+      "ca_cents": 1286090
+    },
+    {
+      "id": "R-077",
+      "ca_cents": 1010875
+    },
+    {
+      "id": "R-078",
+      "ca_cents": 1355872
+    },
+    {
+      "id": "R-079",
+      "ca_cents": 1006112
+    },
+    {
+      "id": "R-080",
+      "ca_cents": 1499514
+    },
+    {
+      "id": "R-081",
+      "ca_cents": 1148831
+    },
+    {
+      "id": "R-082",
+      "ca_cents": 1554239
+    },
+    {
+      "id": "R-083",
+      "ca_cents": 1468230
+    },
+    {
+      "id": "R-084",
+      "ca_cents": 1273379
+    },
+    {
+      "id": "R-085",
+      "ca_cents": 1116623
+    },
+    {
+      "id": "R-086",
+      "ca_cents": 1149954
+    },
+    {
+      "id": "R-087",
+      "ca_cents": 1146105
+    },
+    {
+      "id": "R-088",
+      "ca_cents": 1311442
+    },
+    {
+      "id": "R-089",
+      "ca_cents": 1021527
+    },
+    {
+      "id": "R-090",
+      "ca_cents": 1090190
+    },
+    {
+      "id": "R-091",
+      "ca_cents": 1498369
+    },
+    {
+      "id": "R-092",
+      "ca_cents": 1289585
+    },
+    {
+      "id": "R-093",
+      "ca_cents": 1212663
+    },
+    {
+      "id": "R-094",
+      "ca_cents": 1069867
+    },
+    {
+      "id": "R-095",
+      "ca_cents": 1383011
+    },
+    {
+      "id": "R-096",
+      "ca_cents": 1020905
+    },
+    {
+      "id": "R-097",
+      "ca_cents": 1190324
+    },
+    {
+      "id": "R-098",
+      "ca_cents": 1201684
+    },
+    {
+      "id": "R-099",
+      "ca_cents": 1386709
+    },
+    {
+      "id": "R-100",
+      "ca_cents": 1313389
+    },
+    {
+      "id": "R-101",
+      "ca_cents": 1414226
+    },
+    {
+      "id": "R-102",
+      "ca_cents": 1350528
+    },
+    {
+      "id": "R-103",
+      "ca_cents": 1321623
+    },
+    {
+      "id": "R-104",
+      "ca_cents": 1464208
+    },
+    {
+      "id": "R-105",
+      "ca_cents": 1129409
+    },
+    {
+      "id": "R-106",
+      "ca_cents": 1249182
+    },
+    {
+      "id": "R-107",
+      "ca_cents": 1515238
+    },
+    {
+      "id": "R-108",
+      "ca_cents": 1328052
+    },
+    {
+      "id": "R-109",
+      "ca_cents": 1386689
+    },
+    {
+      "id": "R-110",
+      "ca_cents": 1303861
+    },
+    {
+      "id": "R-111",
+      "ca_cents": 1131150
+    },
+    {
+      "id": "R-112",
+      "ca_cents": 1034779
+    },
+    {
+      "id": "R-113",
+      "ca_cents": 1184242
+    },
+    {
+      "id": "R-114",
+      "ca_cents": 1459462
+    },
+    {
+      "id": "R-115",
+      "ca_cents": 1034608
+    },
+    {
+      "id": "R-116",
+      "ca_cents": 1260191
+    },
+    {
+      "id": "R-117",
+      "ca_cents": 1417483
+    },
+    {
+      "id": "R-118",
+      "ca_cents": 1401968
+    },
+    {
+      "id": "R-119",
+      "ca_cents": 1387181
+    },
+    {
+      "id": "R-120",
+      "ca_cents": 1482200
+    },
+    {
+      "id": "R-121",
+      "ca_cents": 1417462
+    },
+    {
+      "id": "R-122",
+      "ca_cents": 1265168
+    },
+    {
+      "id": "R-123",
+      "ca_cents": 1187227
+    },
+    {
+      "id": "R-124",
+      "ca_cents": 1070990
+    },
+    {
+      "id": "R-125",
+      "ca_cents": 1099576
+    },
+    {
+      "id": "R-126",
+      "ca_cents": 1251661
+    },
+    {
+      "id": "R-127",
+      "ca_cents": 1347621
+    },
+    {
+      "id": "R-128",
+      "ca_cents": 1389053
+    },
+    {
+      "id": "R-129",
+      "ca_cents": 1160871
+    },
+    {
+      "id": "R-130",
+      "ca_cents": 1165406
+    },
+    {
+      "id": "R-131",
+      "ca_cents": 1485650
+    },
+    {
+      "id": "R-132",
+      "ca_cents": 1429307
+    },
+    {
+      "id": "R-133",
+      "ca_cents": 1390858
+    },
+    {
+      "id": "R-134",
+      "ca_cents": 1346827
+    },
+    {
+      "id": "R-135",
+      "ca_cents": 1282604
+    },
+    {
+      "id": "R-136",
+      "ca_cents": 1410270
+    },
+    {
+      "id": "R-137",
+      "ca_cents": 1290969
+    },
+    {
+      "id": "R-138",
+      "ca_cents": 1104366
+    },
+    {
+      "id": "R-139",
+      "ca_cents": 1299476
+    },
+    {
+      "id": "R-140",
+      "ca_cents": 1422223
+    },
+    {
+      "id": "R-141",
+      "ca_cents": 1495111
+    },
+    {
+      "id": "R-142",
+      "ca_cents": 1345797
+    },
+    {
+      "id": "R-143",
+      "ca_cents": 1351298
+    },
+    {
+      "id": "R-144",
+      "ca_cents": 1189371
+    },
+    {
+      "id": "R-145",
+      "ca_cents": 1276039
+    },
+    {
+      "id": "R-146",
+      "ca_cents": 1101350
+    },
+    {
+      "id": "R-147",
+      "ca_cents": 1414257
+    },
+    {
+      "id": "R-148",
+      "ca_cents": 1082057
+    },
+    {
+      "id": "R-149",
+      "ca_cents": 1193546
+    },
+    {
+      "id": "R-150",
+      "ca_cents": 1148379
+    },
+    {
+      "id": "R-151",
+      "ca_cents": 1326581
+    },
+    {
+      "id": "R-152",
+      "ca_cents": 1322839
+    },
+    {
+      "id": "R-153",
+      "ca_cents": 1708027
+    },
+    {
+      "id": "R-154",
+      "ca_cents": 1415193
+    },
+    {
+      "id": "R-155",
+      "ca_cents": 1088336
+    },
+    {
+      "id": "R-156",
+      "ca_cents": 1191980
+    },
+    {
+      "id": "R-157",
+      "ca_cents": 1404164
+    },
+    {
+      "id": "R-158",
+      "ca_cents": 1361030
+    },
+    {
+      "id": "R-159",
+      "ca_cents": 1244617
+    },
+    {
+      "id": "R-160",
+      "ca_cents": 1766097
+    },
+    {
+      "id": "R-161",
+      "ca_cents": 1280918
+    },
+    {
+      "id": "R-162",
+      "ca_cents": 1483412
+    },
+    {
+      "id": "R-163",
+      "ca_cents": 1540902
+    },
+    {
+      "id": "R-164",
+      "ca_cents": 1156262
+    },
+    {
+      "id": "R-165",
+      "ca_cents": 790360
+    },
+    {
+      "id": "R-166",
+      "ca_cents": 1400138
+    },
+    {
+      "id": "R-167",
+      "ca_cents": 1221563
+    },
+    {
+      "id": "R-168",
+      "ca_cents": 1061071
+    },
+    {
+      "id": "R-169",
+      "ca_cents": 1378523
+    },
+    {
+      "id": "R-170",
+      "ca_cents": 1212432
+    },
+    {
+      "id": "R-171",
+      "ca_cents": 1196958
+    },
+    {
+      "id": "R-172",
+      "ca_cents": 1103277
+    },
+    {
+      "id": "R-173",
+      "ca_cents": 1209268
+    },
+    {
+      "id": "R-174",
+      "ca_cents": 1238610
+    },
+    {
+      "id": "R-175",
+      "ca_cents": 1164499
+    },
+    {
+      "id": "R-176",
+      "ca_cents": 1196895
+    },
+    {
+      "id": "R-177",
+      "ca_cents": 1387011
+    },
+    {
+      "id": "R-178",
+      "ca_cents": 1034002
+    },
+    {
+      "id": "R-179",
+      "ca_cents": 1039683
+    },
+    {
+      "id": "R-180",
+      "ca_cents": 1394751
+    },
+    {
+      "id": "R-181",
+      "ca_cents": 1288271
+    },
+    {
+      "id": "R-182",
+      "ca_cents": 1247755
+    },
+    {
+      "id": "R-183",
+      "ca_cents": 1369264
+    },
+    {
+      "id": "R-184",
+      "ca_cents": 1205018
+    },
+    {
+      "id": "R-185",
+      "ca_cents": 1225354
+    },
+    {
+      "id": "R-186",
+      "ca_cents": 1333372
+    },
+    {
+      "id": "R-187",
+      "ca_cents": 1179306
+    },
+    {
+      "id": "R-188",
+      "ca_cents": 1041879
+    },
+    {
+      "id": "R-189",
+      "ca_cents": 954003
+    },
+    {
+      "id": "R-190",
+      "ca_cents": 1274585
+    },
+    {
+      "id": "R-191",
+      "ca_cents": 1093482
+    },
+    {
+      "id": "R-192",
+      "ca_cents": 1697860
+    },
+    {
+      "id": "R-193",
+      "ca_cents": 1198626
+    },
+    {
+      "id": "R-194",
+      "ca_cents": 1532377
+    },
+    {
+      "id": "R-195",
+      "ca_cents": 1184673
+    },
+    {
+      "id": "R-196",
+      "ca_cents": 1292983
+    },
+    {
+      "id": "R-197",
+      "ca_cents": 1383196
+    },
+    {
+      "id": "R-198",
+      "ca_cents": 1298745
+    },
+    {
+      "id": "R-199",
+      "ca_cents": 1263504
+    },
+    {
+      "id": "R-200",
+      "ca_cents": 1145587
+    }
+  ],
+  "aggregateMessages_verified": true,
+  "rdd_top5": [
+    [
+      "R-160",
+      104
+    ],
+    [
+      "R-192",
+      104
+    ],
+    [
+      "R-043",
+      99
+    ],
+    [
+      "R-017",
+      98
+    ],
+    [
+      "R-012",
+      93
+    ]
+  ],
+  "top5_overlap": [
+    "R-017",
+    "R-192"
+  ]
+}

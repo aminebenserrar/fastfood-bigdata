@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><style>body{font:18px Arial;margin:40px;color:#152b40}h1{font-size:28px}pre{font:15px Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:20px;line-height:1.5}small{color:#526578}</style><h1>Partie 4 : GraphFrames, PageRank et composantes connexes</h1><small>Source : evidence\partie4_resume.txt — sortie réelle, données synthétiques</small><pre>Application : app-20261206142846-0004
+Sommets : 4102 | Aretes : 14418
+Composantes connexes : 1 | Plus grande : 4102
+Oracle union-find : True
+
+Top 10 PageRank (resetProbability=0.15, maxIter=10)
+ 1. R-192    Tanger       13.704385
+ 2. R-017    Casablanca   13.332311
+ 3. R-042    Casablanca   13.190569
+ 4. R-050    Casablanca   12.930583
+ 5. R-132    Marrakech    12.782144
+ 6. R-160    Tanger       12.754711
+ 7. R-043    Casablanca   12.662578
+ 8. R-067    Rabat        12.486333
+ 9. R-153    Tanger       12.183452
+10. R-197    Tanger       12.168531
+
+Top 10 restaurants / clients distincts
+R-160: 101
+R-043: 96
+R-192: 95
+R-017: 92
+R-042: 90
+R-012: 89
+R-194: 88
+R-163: 87
+R-177: 87
+R-067: 86
+
+aggregateMessages == groupBy : True
+Recommandation : {&#x27;customer&#x27;: &#x27;C-00001&#x27;, &#x27;category&#x27;: &#x27;burger&#x27;, &#x27;restaurant&#x27;: &#x27;R-050&#x27;, &#x27;already_visited&#x27;: False}</pre>
