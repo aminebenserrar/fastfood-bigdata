@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+__pycache__/
+runtime/
+data/
+checkpoints/
+*.execute.ipynb
+*.verification.ipynb
+*.log
