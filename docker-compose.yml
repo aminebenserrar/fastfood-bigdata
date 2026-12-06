@@ -15,6 +15,8 @@ x-spark-worker: &spark-worker
     - --memory
     - 1g
     - spark://spark-master:7077
+  volumes:
+    - ./:/opt/project:ro
 
 services:
   spark-master:
@@ -102,11 +104,14 @@ services:
     environment:
       JUPYTER_TOKEN: ${JUPYTER_TOKEN:?Definir dans .env}
       PYSPARK_PYTHON: /usr/bin/python3
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Definir dans .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Definir dans .env}
     ports:
       - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
       - "127.0.0.1:${SPARK_APP_UI_PORT:-4040}:4040"
     volumes:
       - ./notebooks:/opt/notebooks
+      - ./:/opt/project
     command: ["/opt/jupyter/bin/jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser"]
     healthcheck:
       test: ["CMD", "/opt/jupyter/bin/python", "-c", "import os, urllib.request; urllib.request.urlopen(urllib.request.Request('http://localhost:8888/api/status', headers={'Authorization': 'token ' + os.environ['JUPYTER_TOKEN']}), timeout=5)"]
@@ -114,6 +119,17 @@ services:
       timeout: 8s
       retries: 12
       start_period: 15s
+
+  spark-history:
+    image: ${SPARK_IMAGE:-ghcr.io/apache/spark-docker/spark:3.5.7-scala2.12-java17-python3-ubuntu}
+    environment:
+      SPARK_HISTORY_OPTS: -Dspark.history.fs.logDirectory=file:/opt/project/runtime/spark-events
+      SPARK_DAEMON_MEMORY: 512m
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+    volumes:
+      - ./runtime/spark-events:/opt/project/runtime/spark-events:ro
+    ports:
+      - "127.0.0.1:18080:18080"
 
 volumes:
   kafka-data:

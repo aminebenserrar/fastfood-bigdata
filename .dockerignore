@@ -1,2 +1,4 @@
 *
 !Dockerfile
+!scripts/
+!scripts/download_jars.py

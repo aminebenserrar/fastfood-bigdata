@@ -1,0 +1,67 @@
+{
+  "app_id": "app-20261206141957-0001",
+  "synthetic": true,
+  "events": 50000,
+  "delivered": 15217,
+  "ca_seconds": 33.579680252,
+  "cities": [
+    {
+      "city": "Casablanca",
+      "ca_mad": 643723.82,
+      "orders": 3792,
+      "panier_moyen_mad": 169.7584
+    },
+    {
+      "city": "Marrakech",
+      "ca_mad": 646710.7,
+      "orders": 3871,
+      "panier_moyen_mad": 167.0655
+    },
+    {
+      "city": "Rabat",
+      "ca_mad": 627666.67,
+      "orders": 3766,
+      "panier_moyen_mad": 166.6667
+    },
+    {
+      "city": "Tanger",
+      "ca_mad": 635292.39,
+      "orders": 3788,
+      "panier_moyen_mad": 167.7118
+    }
+  ],
+  "top5": [
+    [
+      "R-160",
+      104
+    ],
+    [
+      "R-192",
+      104
+    ],
+    [
+      "R-043",
+      99
+    ],
+    [
+      "R-017",
+      98
+    ],
+    [
+      "R-012",
+      93
+    ]
+  ],
+  "ca_jobs": [
+    {
+      "job": 0,
+      "stages": [
+        0,
+        1
+      ],
+      "status": "SUCCEEDED"
+    }
+  ],
+  "ca_stages": 2,
+  "oracle_verified": true
+}

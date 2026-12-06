@@ -1,0 +1,8 @@
+{
+  "events": 50000,
+  "duplicates": 1040,
+  "late": 2484,
+  "synthetic": true,
+  "run_id": "HISTORY",
+  "seed": 2026
+}

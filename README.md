@@ -60,3 +60,14 @@ Les images MinIO et mc utilisées ici sont des builds communautaires des sources
 ## Origine des donn?es
 
 Les fichiers `producer.py` et `restaurants.json` du professeur ?taient absents. Leur remplacement synth?tique a ?t? autoris? par Amine : 200 restaurants fictifs, quatre villes, ?v?nements avec environ 5 % de retards (jusqu?? 15 minutes) et 2 % de doublons. Les r?sultats du projet portent sur ces donn?es de test, jamais sur une activit? commerciale r?elle.
+
+## Partie 2 : historique et RDD
+
+```powershell
+docker compose exec -T jupyter /opt/jupyter/bin/python /opt/project/producer.py --mode file --n 50000
+powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 2
+```
+
+Ne r?g?n?rer l'historique que s'il est absent : le producteur refuse d'?craser un fichier. Il produit exactement 50 000 lignes, doublons inclus ; la graine 2026 permet de reproduire le jeu. Le script copie le JSONL dans `lake/bronze/history/` sans ?craser un objet diff?rent. Les montants sont additionn?s en centimes pour ?viter les erreurs d'arrondi. Les ?v?nements DELIVERED bruts sont compt?s ? cette ?tape ; le d?doublonnage intervient en Partie 6. Les assertions comparent les r?sultats ? un calcul Python ind?pendant.
+
+Le service Spark History sur http://localhost:18080 conserve les DAG/stages via `runtime/spark-events/` (hors Git). Les d?pendances S3, Kafka, GraphFrames et Delta sont fig?es dans `scripts/download_jars.py` et pr?install?es dans l'image.
