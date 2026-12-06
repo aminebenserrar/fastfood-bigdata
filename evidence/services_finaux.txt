@@ -1,0 +1,12 @@
+Commande : docker compose ps
+
+NAME                                IMAGE                                                                     COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+fastfood-bigdata-jupyter-1          fastfood-bigdata-jupyter                                                  "/opt/entrypoint.sh …"   jupyter          39 minutes ago   Up 20 minutes (healthy)   127.0.0.1:4040->4040/tcp, 127.0.0.1:8888->8888/tcp
+fastfood-bigdata-kafka-1            apache/kafka:3.9.1                                                        "/__cacert_entrypoin…"   kafka            3 days ago       Up 20 minutes (healthy)   127.0.0.1:9092->9092/tcp
+fastfood-bigdata-minio-1            ghcr.io/golithus/minio:RELEASE.2025-10-15T17-29-55Z                       "/minio server /data…"   minio            3 days ago       Up 20 minutes             127.0.0.1:9000-9001->9000-9001/tcp
+fastfood-bigdata-spark-history-1    ghcr.io/apache/spark-docker/spark:3.5.7-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark-history    39 minutes ago   Up 20 minutes             127.0.0.1:18080->18080/tcp
+fastfood-bigdata-spark-master-1     ghcr.io/apache/spark-docker/spark:3.5.7-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark-master     3 days ago       Up 20 minutes             127.0.0.1:8080->8080/tcp
+fastfood-bigdata-spark-worker-1-1   ghcr.io/apache/spark-docker/spark:3.5.7-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark-worker-1   39 minutes ago   Up 20 minutes             
+fastfood-bigdata-spark-worker-2-1   ghcr.io/apache/spark-docker/spark:3.5.7-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark-worker-2   39 minutes ago   Up 20 minutes             
+
+Code retour : 0

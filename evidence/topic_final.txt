@@ -1,0 +1,8 @@
+Commande : docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic orders
+
+Topic: orders	TopicId: u6VdDrjBTsy-QVWRiLQIcA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: orders	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: orders	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: orders	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+Code retour : 0

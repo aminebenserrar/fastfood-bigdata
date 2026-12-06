@@ -1,0 +1,4 @@
+Commande : docker compose config --quiet
+
+
+Code retour : 0

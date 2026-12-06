@@ -164,9 +164,22 @@ docker compose exec -T jupyter /opt/jupyter/bin/python /opt/project/scripts/insp
 
 ## Livrables et preuves
 
+[Rapport PDF de 8 pages](livrables/Rapport_FastFood_ma.pdf) · [Soutenance de 10 minutes](livrables/Soutenance_10_minutes.pdf) · [Captures légendées](evidence/README.md) · [Vérification finale](evidence/verification_finale.json).
+
+| Partie | Commit vérifié et poussé |
+|---|---|
+| 1 — Docker et cluster | [f3f05f2](https://github.com/aminebenserrar/fastfood-bigdata/commit/f3f05f271138ab979bf76897d79bc1a5ae6d335b) |
+| 2 — Historique et RDD | [e447da6](https://github.com/aminebenserrar/fastfood-bigdata/commit/e447da609e0836fa20bee332b7663dc7a45c5084) |
+| 3 — SQL et Parquet | [bbfe659](https://github.com/aminebenserrar/fastfood-bigdata/commit/bbfe659f12c986e736443bf1c6842a96fe3b3f88) |
+| 4 — GraphFrames | [3c65937](https://github.com/aminebenserrar/fastfood-bigdata/commit/3c659379360922718963f20f835a47811475a5e2) |
+| 5 — Streaming et watermark | [56df59e](https://github.com/aminebenserrar/fastfood-bigdata/commit/56df59edf3d9e91231b1b7ba212286c91947f8cb) |
+| 6 — Pipeline et reprise | [9c14739](https://github.com/aminebenserrar/fastfood-bigdata/commit/9c14739) |
+
 `evidence/` contient les résultats JSON, les plans, les captures légendées et les sorties de contrôle. Les captures terminal sont des mises en page de sorties réellement enregistrées ; leur source est indiquée. `scripts/capture.py` photographie les pages Spark avec Edge en mode headless ; `scripts/evidence_page.py` rend les sorties texte.
 
 Le générateur `scripts/build_report.py` produit `livrables/Rapport_FastFood_ma.pdf` seulement lorsque les six parties ont leurs résultats réels. Pour le régénérer sur Windows : `python -m pip install -r requirements-report.txt`, puis `python scripts/build_report.py`. Les captures utilisent Microsoft Edge installé sur Windows.
+
+`python scripts/validate_deliverables.py` vérifie les six ensembles de résultats, la conservation de l'historique, les neuf captures, les PDF et l'absence de données/volumes/secrets locaux dans les fichiers suivis. Les huit pages du rapport et la fiche de soutenance ont également été rendues et contrôlées visuellement.
 
 ## Préservation des données
 
