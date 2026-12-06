@@ -1,0 +1,38 @@
+== Parsed Logical Plan ==
+'Join UsingJoin(LeftOuter, [restaurant_id])
+:- Filter ((isnotnull(order_id#0) AND isnotnull(event_time#9)) AND (amount_mad#5 >= cast(0 as double)))
+:  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
++- ResolvedHint (strategy=broadcast)
+   +- Project [restaurant_id#20, name#21, city#22 AS restaurant_city#32, category#23, latitude#24, longitude#25]
+      +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Analyzed Logical Plan ==
+restaurant_id: string, order_id: string, customer_id: string, city: string, status: string, amount_mad: double, items_count: int, distance_km: double, courier_id: string, event_time: timestamp, name: string, restaurant_city: string, category: string, latitude: double, longitude: double
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, restaurant_city#32, category#23, latitude#24, longitude#25]
++- Join LeftOuter, (restaurant_id#1 = restaurant_id#20)
+   :- Filter ((isnotnull(order_id#0) AND isnotnull(event_time#9)) AND (amount_mad#5 >= cast(0 as double)))
+   :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
+   +- ResolvedHint (strategy=broadcast)
+      +- Project [restaurant_id#20, name#21, city#22 AS restaurant_city#32, category#23, latitude#24, longitude#25]
+         +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Optimized Logical Plan ==
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, restaurant_city#32, category#23, latitude#24, longitude#25]
++- Join LeftOuter, (restaurant_id#1 = restaurant_id#20), rightHint=(strategy=broadcast)
+   :- Filter (isnotnull(amount_mad#5) AND ((isnotnull(order_id#0) AND isnotnull(event_time#9)) AND (amount_mad#5 >= 0.0)))
+   :  +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
+   +- Project [restaurant_id#20, name#21, city#22 AS restaurant_city#32, category#23, latitude#24, longitude#25]
+      +- Filter isnotnull(restaurant_id#20)
+         +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, restaurant_city#32, category#23, latitude#24, longitude#25]
+   +- BroadcastHashJoin [restaurant_id#1], [restaurant_id#20], LeftOuter, BuildRight, false
+      :- Filter (((isnotnull(amount_mad#5) AND isnotnull(order_id#0)) AND isnotnull(event_time#9)) AND (amount_mad#5 >= 0.0))
+      :  +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [isnotnull(amount_mad#5), isnotnull(order_id#0), isnotnull(event_time#9), (amount_mad#5 >= 0.0)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(amount_mad), IsNotNull(order_id), IsNotNull(event_time), GreaterThanOrEqual(amount_mad..., ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=273]
+         +- Project [restaurant_id#20, name#21, city#22 AS restaurant_city#32, category#23, latitude#24, longitude#25]
+            +- Filter isnotnull(restaurant_id#20)
+               +- FileScan json [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] Batched: false, DataFilters: [isnotnull(restaurant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/opt/project/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,name:string,city:string,category:string,latitude:double,longitude:dou...
+

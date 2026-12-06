@@ -1,0 +1,480 @@
+{
+  "app_id": "app-20261206142127-0002",
+  "rows": 50000,
+  "cities": 4,
+  "ca_df_seconds": 7.5584611950000635,
+  "ca_sql_seconds": 2.999568769999996,
+  "ca_rdd_seconds": 33.579680252,
+  "ca": [
+    {
+      "city": "Casablanca",
+      "cents": 64372382
+    },
+    {
+      "city": "Marrakech",
+      "cents": 64671070
+    },
+    {
+      "city": "Rabat",
+      "cents": 62766667
+    },
+    {
+      "city": "Tanger",
+      "cents": 63529239
+    }
+  ],
+  "category_ca": [
+    {
+      "city": "Casablanca",
+      "category": "burger",
+      "ca_mad": 125239.13
+    },
+    {
+      "city": "Casablanca",
+      "category": "marocain",
+      "ca_mad": 124145.62
+    },
+    {
+      "city": "Casablanca",
+      "category": "pizza",
+      "ca_mad": 124356.66
+    },
+    {
+      "city": "Casablanca",
+      "category": "sushi",
+      "ca_mad": 130122.88
+    },
+    {
+      "city": "Casablanca",
+      "category": "tacos",
+      "ca_mad": 139859.53
+    },
+    {
+      "city": "Marrakech",
+      "category": "burger",
+      "ca_mad": 123443.05
+    },
+    {
+      "city": "Marrakech",
+      "category": "marocain",
+      "ca_mad": 129586.21
+    },
+    {
+      "city": "Marrakech",
+      "category": "pizza",
+      "ca_mad": 132162.53
+    },
+    {
+      "city": "Marrakech",
+      "category": "sushi",
+      "ca_mad": 127407.44
+    },
+    {
+      "city": "Marrakech",
+      "category": "tacos",
+      "ca_mad": 134111.47
+    },
+    {
+      "city": "Rabat",
+      "category": "burger",
+      "ca_mad": 129302.61
+    },
+    {
+      "city": "Rabat",
+      "category": "marocain",
+      "ca_mad": 121348.36
+    },
+    {
+      "city": "Rabat",
+      "category": "pizza",
+      "ca_mad": 124627.42
+    },
+    {
+      "city": "Rabat",
+      "category": "sushi",
+      "ca_mad": 127756.49
+    },
+    {
+      "city": "Rabat",
+      "category": "tacos",
+      "ca_mad": 124631.79
+    },
+    {
+      "city": "Tanger",
+      "category": "burger",
+      "ca_mad": 122466.74
+    },
+    {
+      "city": "Tanger",
+      "category": "marocain",
+      "ca_mad": 124277.9
+    },
+    {
+      "city": "Tanger",
+      "category": "pizza",
+      "ca_mad": 126015.78
+    },
+    {
+      "city": "Tanger",
+      "category": "sushi",
+      "ca_mad": 128228.14
+    },
+    {
+      "city": "Tanger",
+      "category": "tacos",
+      "ca_mad": 134303.83
+    }
+  ],
+  "udf_seconds": {
+    "udf": [
+      1.0872143950000464,
+      0.7960743080000157,
+      2.0886324019999165
+    ],
+    "native": [
+      0.5954315819999465,
+      0.5264828540000508,
+      0.8503069370000276
+    ]
+  },
+  "median_seconds": {
+    "udf": 1.0872143950000464,
+    "native": 0.5954315819999465
+  },
+  "bands": {
+    "long": 29860,
+    "moyen": 12628,
+    "court": 7512
+  },
+  "equality_verified": true,
+  "physical_join": "BroadcastHashJoin",
+  "df_jobs": [
+    {
+      "job": 4,
+      "stages": [
+        6
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 5,
+      "stages": [
+        7,
+        8
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 6,
+      "stages": [
+        9,
+        10
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 7,
+      "stages": [
+        12,
+        13,
+        11
+      ],
+      "status": "SUCCEEDED"
+    }
+  ],
+  "join_jobs": [
+    {
+      "job": 12,
+      "stages": [
+        22
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 13,
+      "stages": [
+        23
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 14,
+      "stages": [
+        24,
+        25
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 15,
+      "stages": [
+        27,
+        26
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 16,
+      "stages": [
+        30,
+        28,
+        29
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 17,
+      "stages": [
+        31
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 18,
+      "stages": [
+        32
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 19,
+      "stages": [
+        33,
+        34
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 20,
+      "stages": [
+        35
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 21,
+      "stages": [
+        37,
+        36
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 22,
+      "stages": [
+        38
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 23,
+      "stages": [
+        39,
+        40
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 24,
+      "stages": [
+        41
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 25,
+      "stages": [
+        42,
+        43
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 26,
+      "stages": [
+        44
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 27,
+      "stages": [
+        45,
+        46
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 28,
+      "stages": [
+        47
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 29,
+      "stages": [
+        48,
+        49
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 30,
+      "stages": [
+        50
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 31,
+      "stages": [
+        51,
+        52
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 32,
+      "stages": [
+        53
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 33,
+      "stages": [
+        54,
+        55
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 34,
+      "stages": [
+        56
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 35,
+      "stages": [
+        57,
+        58
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 36,
+      "stages": [
+        59
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 37,
+      "stages": [
+        60
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 38,
+      "stages": [
+        61
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 39,
+      "stages": [
+        62
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 40,
+      "stages": [
+        63
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 41,
+      "stages": [
+        64,
+        65
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 42,
+      "stages": [
+        66
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 43,
+      "stages": [
+        67,
+        68
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 44,
+      "stages": [
+        69
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 45,
+      "stages": [
+        70,
+        71
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 46,
+      "stages": [
+        74,
+        72,
+        73
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 47,
+      "stages": [
+        75
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 48,
+      "stages": [
+        76,
+        77
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 49,
+      "stages": [
+        78
+      ],
+      "status": "SUCCEEDED"
+    },
+    {
+      "job": 50,
+      "stages": [
+        79,
+        80
+      ],
+      "status": "SUCCEEDED"
+    }
+  ]
+}

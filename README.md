@@ -1,5 +1,18 @@
 # FastFood.ma – Étape 1
 
+## Partie 3 : SQL, DataFrames et Parquet
+
+Exécuter `powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 3` après la Partie 2.
+Les schémas sont explicites ; les CA RDD, DataFrame et SQL sont comparés exactement en centimes.
+La jointure diffuse les 200 restaurants (`BroadcastHashJoin`). `evidence/partie3_explain.txt`
+conserve les plans analysé, optimisé et physique. Les 50 000 lignes enrichies sont écrites dans
+`s3a://lake/silver/orders_history/`, avec quatre partitions `city=...`.
+Les bornes 2 km et 5 km appartiennent à la classe « moyen ». Le benchmark UDF/native force un
+groupBy sur le résultat, utilise le même cache, un échauffement puis trois mesures alternées.
+Les temps RDD/DF/SQL comprennent des effets de démarrage et de cache : ils illustrent cette
+machine et ne constituent pas un benchmark universel. Un dossier Parquet existant est relu
+et contrôlé, jamais écrasé silencieusement.
+
 Le projet démarre un cluster Spark 3.5.7 en mode standalone avec un Master et deux Workers, un broker Kafka en mode KRaft, MinIO et JupyterLab. Chaque Worker annonce un cœur et 1 Go de mémoire pour les Executors.
 
 ## 1. Démarrer l'environnement

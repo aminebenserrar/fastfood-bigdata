@@ -15,6 +15,7 @@ with sync_playwright() as pw:
     page.goto(a.url, wait_until='networkidle')
     if a.dag:
         page.get_by_text('DAG Visualization', exact=False).first.click()
+        page.mouse.move(1400, 50)
         page.wait_for_timeout(1000)
     page.screenshot(path=a.output, full_page=True)
     print(page.title(), a.output)
