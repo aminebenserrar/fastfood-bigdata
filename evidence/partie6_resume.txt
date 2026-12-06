@@ -1,0 +1,30 @@
+Application : app-20261206145649-0003
+Arret reel : 130.1 secondes
+Messages produits pendant l'arret : 2400
+Silver avant : 5845 | apres : 8183 | 2e reprise sans entree : 8183
+Meme query ID : True | meme Gold ID : True
+Oracle de rejeu : {'raw_kafka': 8402, 'accepted': 8183, 'late_discarded': 43, 'duplicates_discarded': 176, 'keys_exactly_match': True, 'end_offsets': {'2': 2763, '1': 2793, '0': 2846}}
+Gold == batch Silver : True
+
+DESCRIBE HISTORY delta.`s3a://lake/gold/kpi_city_10min/`
+Version | Timestamp | Operation
+      3 | 2026-12-06 15:00:20 | MERGE
+      2 | 2026-12-06 14:53:10 | MERGE
+      1 | 2026-12-06 14:50:23 | MERGE
+      0 | 2026-12-06 14:45:05 | WRITE
+
+Gold : ville | debut | commandes livrees | CA (MAD)
+Casablanca   | 2026-12-06 14:30:00 |    55 |   10260.21
+Casablanca   | 2026-12-06 14:40:00 |   211 |   35590.87
+Casablanca   | 2026-12-06 14:50:00 |   336 |   57252.47
+Marrakech    | 2026-12-06 14:20:00 |     1 |     186.13
+Marrakech    | 2026-12-06 14:30:00 |    68 |   11392.16
+Marrakech    | 2026-12-06 14:40:00 |   249 |   40746.95
+Marrakech    | 2026-12-06 14:50:00 |   389 |   62582.17
+Rabat        | 2026-12-06 14:20:00 |     2 |     130.90
+Rabat        | 2026-12-06 14:30:00 |    51 |    8246.22
+Rabat        | 2026-12-06 14:40:00 |   226 |   36685.62
+Rabat        | 2026-12-06 14:50:00 |   360 |   60159.56
+Tanger       | 2026-12-06 14:30:00 |    52 |    7774.18
+Tanger       | 2026-12-06 14:40:00 |   181 |   30879.08
+Tanger       | 2026-12-06 14:50:00 |   291 |   49590.34

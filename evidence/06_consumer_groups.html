@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{font:18px Arial;margin:40px;color:#152b40}h1{font-size:28px}pre{font:15px Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:20px;line-height:1.5}small{color:#526578}</style><h1>Offsets : checkpoints Spark et groupe Kafka de comparaison</h1><small>Source : evidence\kafka_comparaison.txt — sortie réelle, données synthétiques</small><pre>Commande : docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-p6-silver
+
+
+Error: Consumer group &#x27;fastfood-p6-silver&#x27; does not exist.
+
+Code retour : 0
+
+Comparaison : fastfood-audit est un consumer classique independant, PAS Spark.
+Commande : docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-audit
+
+
+Consumer group &#x27;fastfood-audit&#x27; has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+fastfood-audit  orders          0          2846            2846            0               -               -               -
+fastfood-audit  orders          1          2793            2793            0               -               -               -
+fastfood-audit  orders          2          2763            2763            0               -               -               -
+Code retour : 0
+
+Les offsets Spark viennent de checkpoints/p6/silver/offsets/ ; voir partie6_offsets.json.
+</pre>

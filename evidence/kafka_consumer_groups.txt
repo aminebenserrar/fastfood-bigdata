@@ -1,0 +1,6 @@
+Commande : docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-p6-silver
+
+
+Error: Consumer group 'fastfood-p6-silver' does not exist.
+
+Code retour : 0

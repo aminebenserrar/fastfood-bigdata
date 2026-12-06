@@ -4,7 +4,9 @@ Projet PySpark exécuté sur Windows avec Docker Desktop. Le sujet de référenc
 
 ## État des validations
 
-Les parties 1 à 5 sont exécutées et vérifiées. La Partie 6 est préparée et sa validation est en cours. Une panne d'entrée/sortie Docker a interrompu le premier essai streaming ; un redémarrage sans réinitialisation a permis de terminer la Partie 5. Aucun volume ni aucune donnée n'a été supprimé.
+Les six parties sont exécutées et vérifiées. L'historique contient 50 000 événements. Le dernier test de reprise dure 130,1 secondes : Silver passe de 5 845 à 8 183 lignes, puis reste à 8 183 après une seconde reprise sans entrée. Sur 8 402 événements Kafka, l'oracle confirme 43 retards et 176 doublons écartés ; Gold et les trois fenêtres concordent avec les calculs indépendants.
+
+Une panne d'entrée/sortie Docker a interrompu le premier essai streaming ; un redémarrage sans réinitialisation et la libération d'espace ont permis de poursuivre. Le MERGE Gold utilise la session du micro-batch pour résoudre sa vue temporaire. Le contrôle des retards applique la règle exacte de Spark 3.5 (watermark du batch précédent). Les données des essais précédents ont été conservées : elles expliquent le total Kafka supérieur à celui d'une seule démonstration. Aucun volume ni aucune donnée n'a été supprimé.
 
 ## Démarrage
 
@@ -12,7 +14,7 @@ Depuis le dossier contenant ce README :
 
 ```powershell
 # Seulement lors d'une première installation, sans .env existant :
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 # Renseigner MINIO_ROOT_USER, MINIO_ROOT_PASSWORD et JUPYTER_TOKEN dans .env.
 New-Item -ItemType Directory -Force runtime/spark-events
 
@@ -106,7 +108,7 @@ Cette commande est une démonstration automatisée, pas un simple calcul batch. 
 
 Gold Delta est écrit par MERGE idempotent de valeurs absolues sur `(city,window_start,window_end)`, dans `lake/gold/kpi_city_10min/`. Le script affiche `DESCRIBE HISTORY`, arrête Silver/Gold pendant que le producteur émet 2 400 événements sur **deux minutes réelles**, puis reprend avec les mêmes checkpoints. Une seconde reprise sans entrée doit laisser les comptages inchangés.
 
-L'oracle de reprise relit les offsets et le watermark de chaque batch puis compare exactement les clés attendues à Silver. Il distingue les exclusions voulues (retards/doublons) d'une perte technique. Gold, sliding et sessions sont comparés à des calculs batch ou Python. Sliding/session utilisent des sinks mémoire en complete pour la démonstration ; seules Bronze, Silver et Gold sont durables.
+L'oracle de reprise relit les offsets de chaque batch et utilise le watermark du batch précédent pour les événements en retard, conformément à `PropagateWatermarkSimulator` de Spark 3.5.7. Il compare exactement les clés attendues à Silver et distingue les exclusions voulues (retards/doublons) d'une perte technique. Gold, sliding et sessions sont comparés à des calculs batch ou Python. Sliding/session utilisent des sinks mémoire en complete pour la démonstration ; seules Bronze, Silver et Gold sont durables.
 
 `dropDuplicates` avec une clé sans event_time, conformément à la consigne, n'évincera pas toutes les clés de façon bornée dans Spark 3.5. Une vraie production doit étudier `dropDuplicatesWithinWatermark` et la réconciliation des retards. Le PC local et le broker unique ne constituent pas une architecture haute disponibilité.
 
@@ -119,16 +121,23 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap
 
 Spark Structured Streaming ne committe pas ses offsets de progression comme un consumer Kafka classique. Un groupe absent ou sans offsets engagés est possible : la preuve de reprise est dans `lake/checkpoints/p6/silver/offsets/`, pas dans un CURRENT-OFFSET inventé. Ne jamais lancer deux requêtes Silver simultanées avec le même group.id ou checkpoint.
 
+Pour montrer la différence, `scripts/audit_consumer.py` lit le topic avec un **autre groupe**, `fastfood-audit`, puis committe ses propres offsets. Ce groupe de comparaison n'est jamais présenté comme celui de Spark et ne modifie pas le topic :
+
+```powershell
+docker compose exec -T jupyter /opt/jupyter/bin/python /opt/project/scripts/audit_consumer.py
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-audit
+```
+
 ## Soutenance : scénario de 10 minutes
 
 Préparer Docker, les fichiers de preuve et deux terminaux dans le projet. Pour la démonstration interactive :
 
 ```powershell
 # Terminal A : pipeline permanent, checkpoints existants conservés
-docker compose exec -T jupyter /opt/jupyter/bin/python -u /opt/project/scripts/06_pipeline.py --live
+docker compose exec jupyter /opt/jupyter/bin/python -u /opt/project/scripts/06_pipeline.py --live
 
 # Terminal B : flux réel de test (Ctrl+C pour arrêter)
-docker compose exec -T jupyter /opt/jupyter/bin/python -u /opt/project/producer.py --mode kafka --rate 20
+docker compose exec jupyter /opt/jupyter/bin/python -u /opt/project/producer.py --mode kafka --rate 20
 ```
 
 | Temps | Démonstration / commentaire |
@@ -145,11 +154,19 @@ docker compose exec -T jupyter /opt/jupyter/bin/python -u /opt/project/producer.
 
 La durée de démarrage Spark dépend du PC : préparer les interfaces et les captures comme secours, sans les présenter comme une exécution en direct.
 
+Les commandes interactives gardent le terminal Docker actif (sans `-T`) pour transmettre Ctrl+C au processus Python et arrêter proprement les requêtes.
+
+Le terminal A affiche Gold et son historique toutes les trente secondes environ. Après arrêt du pipeline, on peut également exécuter la lecture batch suivante (elle demande des cœurs Spark, donc éviter de la lancer lorsque le pipeline occupe les deux Workers) :
+
+```powershell
+docker compose exec -T jupyter /opt/jupyter/bin/python /opt/project/scripts/inspect_pipeline.py
+```
+
 ## Livrables et preuves
 
 `evidence/` contient les résultats JSON, les plans, les captures légendées et les sorties de contrôle. Les captures terminal sont des mises en page de sorties réellement enregistrées ; leur source est indiquée. `scripts/capture.py` photographie les pages Spark avec Edge en mode headless ; `scripts/evidence_page.py` rend les sorties texte.
 
-Le générateur `scripts/build_report.py` produit `livrables/Rapport_FastFood_ma.pdf` seulement lorsque les six parties ont leurs résultats réels. Pour le régénérer sur Windows : `python -m pip install reportlab pypdf pillow`, puis `python scripts/build_report.py`. Les captures nécessitent `python -m pip install playwright` et Microsoft Edge.
+Le générateur `scripts/build_report.py` produit `livrables/Rapport_FastFood_ma.pdf` seulement lorsque les six parties ont leurs résultats réels. Pour le régénérer sur Windows : `python -m pip install -r requirements-report.txt`, puis `python scripts/build_report.py`. Les captures utilisent Microsoft Edge installé sur Windows.
 
 ## Préservation des données
 
@@ -160,6 +177,7 @@ Le générateur `scripts/build_report.py` produit `livrables/Rapport_FastFood_ma
 - Sujet local : Projet_EcosystemeBigData2.pdf.
 - [Spark 3.5.7 Structured Streaming](https://spark.apache.org/docs/3.5.7/structured-streaming-programming-guide.html)
 - [Spark 3.5.7 Kafka](https://spark.apache.org/docs/3.5.7/structured-streaming-kafka-integration.html)
+- [Spark 3.5.7 : propagation du watermark](https://github.com/apache/spark/blob/v3.5.7/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/WatermarkPropagator.scala)
 - [Compatibilité Delta / Spark](https://docs.delta.io/releases/)
 - [Delta streaming](https://docs.delta.io/delta-streaming/)
 - [GraphFrames](https://graphframes.io/)

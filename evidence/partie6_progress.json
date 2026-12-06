@@ -1,0 +1,335 @@
+{
+  "11": {
+    "id": "484aa30a-af9e-4e7f-921f-0d56f89744da",
+    "runId": "9ce523b1-557c-4f09-8087-c21efcc5d7f1",
+    "name": null,
+    "timestamp": "2026-12-06T14:59:35.322Z",
+    "batchId": 11,
+    "numInputRows": 998,
+    "inputRowsPerSecond": 0.0,
+    "processedRowsPerSecond": 163.31206021927673,
+    "durationMs": {
+      "addBatch": 5646,
+      "commitOffsets": 81,
+      "getBatch": 0,
+      "latestOffset": 24,
+      "queryPlanning": 206,
+      "triggerExecution": 6110,
+      "walCommit": 84
+    },
+    "eventTime": {
+      "avg": "2026-12-06T14:57:31.509Z",
+      "max": "2026-12-06T14:58:18.000Z",
+      "min": "2026-12-06T14:42:55.000Z",
+      "watermark": "2026-12-06T14:42:31.000Z"
+    },
+    "stateOperators": [
+      {
+        "operatorName": "dedupe",
+        "numRowsTotal": 6819,
+        "numRowsUpdated": 974,
+        "allUpdatesTimeMs": 1056,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 2,
+        "commitTimeMs": 584,
+        "memoryUsedBytes": 2601496,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 4,
+        "numStateStoreInstances": 4,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 0,
+          "loadedMapCacheMissCount": 4,
+          "numDroppedDuplicateRows": 24,
+          "stateOnCurrentVersionSizeBytes": 1499784
+        }
+      }
+    ],
+    "sources": [
+      {
+        "description": "KafkaV2[Subscribe[orders]]",
+        "startOffset": {
+          "orders": {
+            "2": 2010,
+            "1": 1993,
+            "0": 1999
+          }
+        },
+        "endOffset": {
+          "orders": {
+            "2": 2323,
+            "1": 2326,
+            "0": 2351
+          }
+        },
+        "latestOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "numInputRows": 998,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 163.31206021927673,
+        "metrics": {
+          "avgOffsetsBehindLatest": "467.3333333333333",
+          "maxOffsetsBehindLatest": "495",
+          "minOffsetsBehindLatest": "440"
+        }
+      }
+    ],
+    "sink": {
+      "description": "FileSink[s3a://lake/silver/orders_clean/]",
+      "numOutputRows": -1
+    }
+  },
+  "12": {
+    "id": "484aa30a-af9e-4e7f-921f-0d56f89744da",
+    "runId": "9ce523b1-557c-4f09-8087-c21efcc5d7f1",
+    "name": null,
+    "timestamp": "2026-12-06T14:59:41.437Z",
+    "batchId": 12,
+    "numInputRows": 999,
+    "inputRowsPerSecond": 163.3687653311529,
+    "processedRowsPerSecond": 256.02255253716044,
+    "durationMs": {
+      "addBatch": 3522,
+      "commitOffsets": 177,
+      "getBatch": 0,
+      "latestOffset": 7,
+      "queryPlanning": 102,
+      "triggerExecution": 3902,
+      "walCommit": 82
+    },
+    "eventTime": {
+      "avg": "2026-12-06T14:58:15.718Z",
+      "max": "2026-12-06T14:59:07.000Z",
+      "min": "2026-12-06T14:43:35.000Z",
+      "watermark": "2026-12-06T14:48:18.000Z"
+    },
+    "stateOperators": [
+      {
+        "operatorName": "dedupe",
+        "numRowsTotal": 7797,
+        "numRowsUpdated": 978,
+        "allUpdatesTimeMs": 343,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 0,
+        "commitTimeMs": 574,
+        "memoryUsedBytes": 1979288,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 4,
+        "numStateStoreInstances": 4,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 4,
+          "loadedMapCacheMissCount": 4,
+          "numDroppedDuplicateRows": 21,
+          "stateOnCurrentVersionSizeBytes": 1674240
+        }
+      }
+    ],
+    "sources": [
+      {
+        "description": "KafkaV2[Subscribe[orders]]",
+        "startOffset": {
+          "orders": {
+            "2": 2323,
+            "1": 2326,
+            "0": 2351
+          }
+        },
+        "endOffset": {
+          "orders": {
+            "2": 2636,
+            "1": 2659,
+            "0": 2704
+          }
+        },
+        "latestOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "numInputRows": 999,
+        "inputRowsPerSecond": 163.3687653311529,
+        "processedRowsPerSecond": 256.02255253716044,
+        "metrics": {
+          "avgOffsetsBehindLatest": "134.33333333333334",
+          "maxOffsetsBehindLatest": "142",
+          "minOffsetsBehindLatest": "127"
+        }
+      }
+    ],
+    "sink": {
+      "description": "FileSink[s3a://lake/silver/orders_clean/]",
+      "numOutputRows": -1
+    }
+  },
+  "13": {
+    "id": "484aa30a-af9e-4e7f-921f-0d56f89744da",
+    "runId": "9ce523b1-557c-4f09-8087-c21efcc5d7f1",
+    "name": null,
+    "timestamp": "2026-12-06T14:59:45.342Z",
+    "batchId": 13,
+    "numInputRows": 403,
+    "inputRowsPerSecond": 103.20102432778489,
+    "processedRowsPerSecond": 197.93713163064834,
+    "durationMs": {
+      "addBatch": 1713,
+      "commitOffsets": 90,
+      "getBatch": 1,
+      "latestOffset": 9,
+      "queryPlanning": 97,
+      "triggerExecution": 2036,
+      "walCommit": 120
+    },
+    "eventTime": {
+      "avg": "2026-12-06T14:58:45.047Z",
+      "max": "2026-12-06T14:59:25.000Z",
+      "min": "2026-12-06T14:44:17.000Z",
+      "watermark": "2026-12-06T14:49:07.000Z"
+    },
+    "stateOperators": [
+      {
+        "operatorName": "dedupe",
+        "numRowsTotal": 8183,
+        "numRowsUpdated": 386,
+        "allUpdatesTimeMs": 192,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 0,
+        "commitTimeMs": 437,
+        "memoryUsedBytes": 2118864,
+        "numRowsDroppedByWatermark": 12,
+        "numShufflePartitions": 4,
+        "numStateStoreInstances": 4,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 8,
+          "loadedMapCacheMissCount": 4,
+          "numDroppedDuplicateRows": 5,
+          "stateOnCurrentVersionSizeBytes": 1763248
+        }
+      }
+    ],
+    "sources": [
+      {
+        "description": "KafkaV2[Subscribe[orders]]",
+        "startOffset": {
+          "orders": {
+            "2": 2636,
+            "1": 2659,
+            "0": 2704
+          }
+        },
+        "endOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "latestOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "numInputRows": 403,
+        "inputRowsPerSecond": 103.20102432778489,
+        "processedRowsPerSecond": 197.93713163064834,
+        "metrics": {
+          "avgOffsetsBehindLatest": "0.0",
+          "maxOffsetsBehindLatest": "0",
+          "minOffsetsBehindLatest": "0"
+        }
+      }
+    ],
+    "sink": {
+      "description": "FileSink[s3a://lake/silver/orders_clean/]",
+      "numOutputRows": -1
+    }
+  },
+  "14": {
+    "id": "484aa30a-af9e-4e7f-921f-0d56f89744da",
+    "runId": "9ce523b1-557c-4f09-8087-c21efcc5d7f1",
+    "name": null,
+    "timestamp": "2026-12-06T14:59:50.000Z",
+    "batchId": 14,
+    "numInputRows": 0,
+    "inputRowsPerSecond": 0.0,
+    "processedRowsPerSecond": 0.0,
+    "durationMs": {
+      "addBatch": 744,
+      "commitOffsets": 74,
+      "getBatch": 0,
+      "latestOffset": 6,
+      "queryPlanning": 33,
+      "triggerExecution": 926,
+      "walCommit": 64
+    },
+    "eventTime": {
+      "watermark": "2026-12-06T14:49:25.000Z"
+    },
+    "stateOperators": [
+      {
+        "operatorName": "dedupe",
+        "numRowsTotal": 8183,
+        "numRowsUpdated": 0,
+        "allUpdatesTimeMs": 116,
+        "numRowsRemoved": 0,
+        "allRemovalsTimeMs": 0,
+        "commitTimeMs": 401,
+        "memoryUsedBytes": 2131856,
+        "numRowsDroppedByWatermark": 0,
+        "numShufflePartitions": 4,
+        "numStateStoreInstances": 4,
+        "customMetrics": {
+          "loadedMapCacheHitCount": 12,
+          "loadedMapCacheMissCount": 4,
+          "numDroppedDuplicateRows": 0,
+          "stateOnCurrentVersionSizeBytes": 1763248
+        }
+      }
+    ],
+    "sources": [
+      {
+        "description": "KafkaV2[Subscribe[orders]]",
+        "startOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "endOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "latestOffset": {
+          "orders": {
+            "2": 2763,
+            "1": 2793,
+            "0": 2846
+          }
+        },
+        "numInputRows": 0,
+        "inputRowsPerSecond": 0.0,
+        "processedRowsPerSecond": 0.0,
+        "metrics": {
+          "avgOffsetsBehindLatest": "0.0",
+          "maxOffsetsBehindLatest": "0",
+          "minOffsetsBehindLatest": "0"
+        }
+      }
+    ],
+    "sink": {
+      "description": "FileSink[s3a://lake/silver/orders_clean/]",
+      "numOutputRows": -1
+    }
+  }
+}

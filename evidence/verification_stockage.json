@@ -1,0 +1,8 @@
+{
+  "history_sha256": "cd59dd4797f5be04ced5768701c6dd5a2be28126947ddb3e4ae4a0131f6f6a76",
+  "history_sha256_matches": true,
+  "silver_history_rows": 50000,
+  "silver_stream_rows": 8183,
+  "silver_unique_keys": 8183,
+  "alive_workers": 2
+}

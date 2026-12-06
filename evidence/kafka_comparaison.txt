@@ -1,0 +1,20 @@
+Commande : docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-p6-silver
+
+
+Error: Consumer group 'fastfood-p6-silver' does not exist.
+
+Code retour : 0
+
+Comparaison : fastfood-audit est un consumer classique independant, PAS Spark.
+Commande : docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-audit
+
+
+Consumer group 'fastfood-audit' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+fastfood-audit  orders          0          2846            2846            0               -               -               -
+fastfood-audit  orders          1          2793            2793            0               -               -               -
+fastfood-audit  orders          2          2763            2763            0               -               -               -
+Code retour : 0
+
+Les offsets Spark viennent de checkpoints/p6/silver/offsets/ ; voir partie6_offsets.json.

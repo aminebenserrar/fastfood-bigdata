@@ -1,0 +1,14 @@
+Commande : docker compose exec -T jupyter /opt/jupyter/bin/python /opt/project/scripts/audit_consumer.py
+
+{
+  "group": "fastfood-audit",
+  "is_spark_group": false,
+  "read_this_run": 4800,
+  "positions": {
+    "0": 2846,
+    "1": 2793,
+    "2": 2763
+  }
+}
+
+Code retour : 0

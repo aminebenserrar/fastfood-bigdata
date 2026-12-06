@@ -1,0 +1,26 @@
+Commande : docker compose run --rm mc ls --recursive local/lake/
+Extrait ; sortie complete dans evidence/minio_recursive.txt.
+
+Bronze JSONL
+[2026-12-06 14:19:49 UTC]  12MiB STANDARD bronze/history/orders_history.jsonl
+[2026-12-06 14:45:40 UTC] 7.8KiB STANDARD bronze/orders_raw/part-00000-011e8b79-51b1-4c26-ad38-50189fc7118e-c000.txt
+[2026-12-06 14:59:05 UTC] 5.8KiB STANDARD bronze/orders_raw/part-00000-02ab925f-6c29-417c-9c68-3716489ed37a-c000.txt
+[2026-12-06 14:58:06 UTC]  10KiB STANDARD bronze/orders_raw/part-00000-0488d4dd-1254-436a-9465-e6a93cc87a1b-c000.txt
+
+Silver Parquet
+[2026-12-06 14:47:29 UTC] 7.2KiB STANDARD silver/orders_clean/city=Casablanca/date=2026-12-06/part-00000-3f90ba18-8830-4bd6-aa7b-f9f02b277c4b.c000.snappy.parquet
+[2026-12-06 14:44:35 UTC] 7.0KiB STANDARD silver/orders_clean/city=Casablanca/date=2026-12-06/part-00000-4146a307-e32b-44ff-93d9-e3112d5e236e.c000.snappy.parquet
+[2026-12-06 14:59:40 UTC] 6.8KiB STANDARD silver/orders_clean/city=Casablanca/date=2026-12-06/part-00000-4470a541-4de9-412e-a8af-406c01b17869.c000.snappy.parquet
+[2026-12-06 14:47:36 UTC] 5.9KiB STANDARD silver/orders_clean/city=Casablanca/date=2026-12-06/part-00000-4c3f2caf-e6bc-43ff-8614-70a1e18e345c.c000.snappy.parquet
+
+Gold journal Delta
+[2026-12-06 14:45:08 UTC] 3.5KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000000.crc
+[2026-12-06 14:45:05 UTC] 3.7KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000000.json
+[2026-12-06 14:50:24 UTC] 3.5KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000001.crc
+[2026-12-06 14:50:23 UTC] 4.7KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000001.json
+
+Gold donnees Parquet
+[2026-12-06 14:53:10 UTC] 1.9KiB STANDARD gold/kpi_city_10min/part-00000-9d35b0da-a390-438a-98af-38c3a25a5e32-c000.snappy.parquet
+[2026-12-06 14:45:02 UTC] 1.8KiB STANDARD gold/kpi_city_10min/part-00000-cd8a1ae5-2f15-462c-858a-3e4319ec7184-c000.snappy.parquet
+[2026-12-06 15:00:20 UTC] 1.9KiB STANDARD gold/kpi_city_10min/part-00000-e0d6cf82-2a64-48db-8f1d-de50aec7370a-c000.snappy.parquet
+[2026-12-06 14:50:21 UTC] 1.8KiB STANDARD gold/kpi_city_10min/part-00000-e0fb97c9-56bc-4027-ab67-e1e726628c7c-c000.snappy.parquet
