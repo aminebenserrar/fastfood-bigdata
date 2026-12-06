@@ -56,7 +56,8 @@ def band(c):
 def save(name,value):
     EVIDENCE.mkdir(exist_ok=True)
     (EVIDENCE/name).write_text(json.dumps(value,ensure_ascii=False,indent=2,default=str),encoding='utf-8')
-    print(json.dumps(value,ensure_ascii=False,default=str),flush=True)
+    display=json.dumps(value,ensure_ascii=False,default=str)
+    print(display if len(display)<6000 else f'Preuve enregistree : evidence/{name} ({len(display)} caracteres)',flush=True)
 
 def s3():
     import boto3

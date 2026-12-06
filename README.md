@@ -1,96 +1,165 @@
-# FastFood.ma – Étape 1
+﻿# FastFood.ma — Projet Big Data (six parties)
 
-## Partie 4 : GraphFrames
+Projet PySpark exécuté sur Windows avec Docker Desktop. Le sujet de référence est `Projet_EcosystemeBigData2.pdf` (lu intégralement). Les fichiers originaux `producer.py` et `restaurants.json` du professeur étaient absents : leurs remplacements **synthétiques** ont été explicitement autorisés. Les 200 restaurants sont fictifs ; aucun résultat ne décrit une activité commerciale réelle.
 
-Exécuter `powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 4` après la Partie 3.
-La version est exactement `graphframes:graphframes:0.8.3-spark3.5-s_2.12`.
-Pour cette ancienne version, AQE est désactivé et le Driver utilise 2 Go ; les composantes
-connexes prennent un checkpoint à chaque itération dans MinIO. Les résultats sont contrôlés
-par union-find pour les composantes et par groupBy pour aggregateMessages. La recommandation
-exclut les restaurants déjà visités. `evidence/partie4_resultats.json` contient tous les top 10,
-les motifs, la comparaison PageRank/top RDD et le CA de chaque restaurant.
+## État des validations
 
-## Partie 3 : SQL, DataFrames et Parquet
+Les parties 1 à 5 sont exécutées et vérifiées. La Partie 6 est préparée et sa validation est en cours. Une panne d'entrée/sortie Docker a interrompu le premier essai streaming ; un redémarrage sans réinitialisation a permis de terminer la Partie 5. Aucun volume ni aucune donnée n'a été supprimé.
 
-Exécuter `powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 3` après la Partie 2.
-Les schémas sont explicites ; les CA RDD, DataFrame et SQL sont comparés exactement en centimes.
-La jointure diffuse les 200 restaurants (`BroadcastHashJoin`). `evidence/partie3_explain.txt`
-conserve les plans analysé, optimisé et physique. Les 50 000 lignes enrichies sont écrites dans
-`s3a://lake/silver/orders_history/`, avec quatre partitions `city=...`.
-Les bornes 2 km et 5 km appartiennent à la classe « moyen ». Le benchmark UDF/native force un
-groupBy sur le résultat, utilise le même cache, un échauffement puis trois mesures alternées.
-Les temps RDD/DF/SQL comprennent des effets de démarrage et de cache : ils illustrent cette
-machine et ne constituent pas un benchmark universel. Un dossier Parquet existant est relu
-et contrôlé, jamais écrasé silencieusement.
+## Démarrage
 
-Le projet démarre un cluster Spark 3.5.7 en mode standalone avec un Master et deux Workers, un broker Kafka en mode KRaft, MinIO et JupyterLab. Chaque Worker annonce un cœur et 1 Go de mémoire pour les Executors.
-
-## 1. Démarrer l'environnement
-
-Sous Windows, ouvre Docker Desktop, attends que le moteur soit démarré, puis ouvre PowerShell dans le dossier qui contient `docker-compose.yml`.
-
-Copier `.env.example` vers `.env` et renseigner les trois valeurs locales avant un premier lancement. Conserver le `.env` existant lors d?une reprise.
+Depuis le dossier contenant ce README :
 
 ```powershell
-docker compose version
+# Seulement lors d'une première installation, sans .env existant :
+Copy-Item .env.example .env
+# Renseigner MINIO_ROOT_USER, MINIO_ROOT_PASSWORD et JUPYTER_TOKEN dans .env.
+New-Item -ItemType Directory -Force runtime/spark-events
+
+docker compose config --quiet
 docker compose up -d --build --wait
 docker compose ps
-```
 
-Le premier démarrage télécharge les images et construit celle de JupyterLab. Prévois environ 6 Go de RAM disponibles pour Docker. Docker Desktop permet d'utiliser Docker Compose sur Windows. Aucune installation séparée de Java, Python ou Spark sur Windows n'est nécessaire pour cette étape.
-
-## 2. Créer le topic et le bucket
-
-```powershell
-docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic orders --partitions 3 --replication-factor 1
-docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic orders
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic orders --partitions 3 --replication-factor 1
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic orders
 docker compose run --rm mc mb --ignore-existing local/lake
 docker compose run --rm mc ls local
 ```
 
-La commande Kafka doit afficher `PartitionCount: 3`. Dans MinIO, la liste doit contenir `lake/`.
+Conserver le `.env` existant lors d'une reprise : changer le mot de passe sans coordination empêche l'accès aux données. Le projet publie les ports uniquement sur 127.0.0.1. Prévoir environ 8 Go de RAM pour Docker et au moins 10 Go de disque libre après installation. Le History Server est un service supplémentaire pour consulter les applications terminées.
 
-## 3. Vérifier Spark depuis Jupyter
+| Interface | URL | À observer |
+|---|---|---|
+| Spark Master | http://localhost:8080 | 2 Workers ALIVE |
+| MinIO | http://localhost:9001 | Identifiants de `.env`, bucket lake |
+| JupyterLab | http://localhost:8888/lab | Jeton JUPYTER_TOKEN de `.env` |
+| Spark application active | http://localhost:4040 | Jobs, stages, SQL |
+| Spark History | http://localhost:18080 | DAG des applications terminées |
 
-| Interface | Adresse | Vérification |
-| --- | --- | --- |
-| Spark Master | http://localhost:8080 | `Alive Workers: 2` |
-| MinIO | http://localhost:9001 | Connexion avec les valeurs de `.env`, puis bucket `lake` |
-| JupyterLab | http://localhost:8888/lab | Ouvrir `01_verifier_cluster.ipynb` et exécuter les cellules dans l'ordre |
-| Spark Application UI | http://localhost:4040 | Onglets Jobs et Executors pendant que le notebook tourne |
+Versions : Spark 3.5.7 / Scala 2.12 / Java 17, Kafka 3.9.1 KRaft, GraphFrames **0.8.3-spark3.5-s_2.12**, Delta Lake 3.3.2, Hadoop AWS 3.3.4. Les connecteurs sont téléchargés lors du build, avec leurs versions dans `scripts/download_jars.py`. Le manifeste SHA-256 est conservé dans l'image sous `/opt/extra-jars/manifest.json`.
 
-Le notebook affiche Spark 3.5.7, `spark://spark-master:7077`, le nom de l'application, `sc.defaultParallelism` (2 avec cette configuration) et le résultat d'un calcul RDD (55).
+## Exécuter les parties dans l'ordre
 
-Pour le compte rendu, prends une capture de Spark Master avec les deux Workers actifs, une du bucket `lake` dans MinIO et une de la sortie du notebook. La sortie de `--describe` servira de preuve pour les trois partitions.
+### 1. Cluster
 
-## 4. Expliquer le déploiement dans le rapport
-
-Le **Driver** tourne dans le conteneur Jupyter. Il lance l'application et planifie ses tâches. Le **SparkContext** appartient au Driver et donne accès au cluster et aux RDD. Le **Cluster Manager** est le Master Spark standalone. Il attribue des ressources à l'application sur les Workers. Les **Executors** tournent sur les Workers et exécutent les tâches envoyées par le Driver.
-
-Hadoop MapReduce écrit les résultats intermédiaires sur le stockage entre les jobs, ce qui ajoute des entrées-sorties. Spark peut réutiliser des données en mémoire, par exemple l'historique des commandes pour le chiffre d'affaires et le panier moyen. MapReduce est conçu pour le traitement batch, tandis que Spark Structured Streaming peut lire Kafka en micro-batch et mettre à jour régulièrement les indicateurs par ville.
-
-## Réseau et dépannage
-
-- Dans les conteneurs, utilise `kafka:29092`, `http://minio:9000` et `spark://spark-master:7077`. Un producteur lancé sur Windows utilise `localhost:9092`.
-- Si le port 8080 est occupé, crée un fichier `.env` dans ce dossier avec `SPARK_MASTER_UI_PORT=8082`, relance Compose et ouvre http://localhost:8082.
-- Si un service échoue, lance `docker compose ps -a`, puis `docker compose logs --tail 80` suivi du nom du service, par exemple `docker compose logs --tail 80 kafka`.
-- Pour arrêter les conteneurs tout en gardant les données Kafka et MinIO, utilise `docker compose down`.
-
-Les images MinIO et mc utilisées ici sont des builds communautaires des sources MinIO. Les identifiants fournis servent au déploiement local. Les ports publiés sont accessibles sur l'adresse de boucle locale.
-
-[Docker Desktop pour Windows](https://docs.docker.com/desktop/setup/install/windows-install/) · [Spark standalone](https://spark.apache.org/docs/3.5.7/spark-standalone.html) · [Apache Kafka dans Docker](https://kafka.apache.org/39/getting-started/docker/) · [Builds MinIO](https://github.com/golithus/minio-builds/releases)
-
-## Origine des donn?es
-
-Les fichiers `producer.py` et `restaurants.json` du professeur ?taient absents. Leur remplacement synth?tique a ?t? autoris? par Amine : 200 restaurants fictifs, quatre villes, ?v?nements avec environ 5 % de retards (jusqu?? 15 minutes) et 2 % de doublons. Les r?sultats du projet portent sur ces donn?es de test, jamais sur une activit? commerciale r?elle.
-
-## Partie 2 : historique et RDD
+Ouvrir `notebooks/01_verifier_cluster.ipynb` dans JupyterLab, ou :
 
 ```powershell
+docker compose exec -T jupyter /opt/jupyter/bin/jupyter nbconvert --to notebook --execute /opt/notebooks/01_verifier_cluster.ipynb --output 01_verifier_cluster.verification.ipynb
+```
+
+Attendu : Spark 3.5.7, master `spark://spark-master:7077`, application `FastFood.ma - Partie 1`, parallélisme 2 et somme 55. Le Driver est dans Jupyter, les Executors sur les Workers ; le Master standalone attribue leurs ressources. Le SparkContext relie le Driver au cluster. Spark réduit les matérialisations disque intermédiaires de MapReduce et permet le streaming avec une API structurée.
+
+### 2. Producteur et RDD
+
+```powershell
+# Seulement si data/orders_history.jsonl est absent :
 docker compose exec -T jupyter /opt/jupyter/bin/python /opt/project/producer.py --mode file --n 50000
 powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 2
 ```
 
-Ne r?g?n?rer l'historique que s'il est absent : le producteur refuse d'?craser un fichier. Il produit exactement 50 000 lignes, doublons inclus ; la graine 2026 permet de reproduire le jeu. Le script copie le JSONL dans `lake/bronze/history/` sans ?craser un objet diff?rent. Les montants sont additionn?s en centimes pour ?viter les erreurs d'arrondi. Les ?v?nements DELIVERED bruts sont compt?s ? cette ?tape ; le d?doublonnage intervient en Partie 6. Les assertions comparent les r?sultats ? un calcul Python ind?pendant.
+Le producteur refuse d'écraser un historique. La graine 2026 rend le fichier reproductible. Il inclut environ 5 % de retards de 1 à 15 minutes et 2 % de copies exactes de `(order_id,status)`. Les changements d'état ne sont pas des doublons. Le manifeste observé compte 50 000 événements, 1 040 doublons et 2 484 retards.
 
-Le service Spark History sur http://localhost:18080 conserve les DAG/stages via `runtime/spark-events/` (hors Git). Les d?pendances S3, Kafka, GraphFrames et Delta sont fig?es dans `scripts/download_jars.py` et pr?install?es dans l'image.
+Le script copie le JSONL dans `lake/bronze/history/` sans écraser un objet différent, utilise `sc.textFile`, `json.loads`, `filter`, `map`, `reduceByKey` et `takeOrdered`. Les montants sont additionnés en centimes. Le panier moyen réduit les couples (somme,nombre) en un passage. Un oracle Python indépendant confirme les résultats. Les doublons bruts restent inclus dans les parties batch ; le dédoublonnage est demandé en Partie 6. `toDebugString` et le DAG montrent le shuffle et ses deux stages.
+
+### 3. SQL et DataFrames
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 3
+```
+
+Schémas explicites, égalité des CA RDD/DataFrame/SQL, jointure avec les restaurants et CA ville/catégorie. La petite dimension est diffusée (`BroadcastHashJoin`). Le plan complet est dans `evidence/partie3_explain.txt`.
+
+`distance_band` : court si distance < 2 km, moyen de 2 à 5 inclus, long au-delà. La comparaison UDF/native force l'évaluation du résultat par groupBy, avec cache commun, échauffement puis trois essais alternés. Les temps RDD/DF/SQL subissent les effets de démarrage/cache ; ce n'est pas un benchmark universel. Les 50 000 lignes nettoyées et enrichies sont stockées dans `lake/silver/orders_history/`, partitionné par ville. Un résultat existant est relu et contrôlé, jamais écrasé silencieusement.
+
+### 4. GraphFrames
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 4
+```
+
+Graphe biparti clients/restaurants, arêtes agrégées par couple pour DELIVERED. Degrés entrants/sortants, PageRank (0,15 ; 10 itérations), composantes connexes, motifs, recommandation excluant les restaurants déjà visités et aggregateMessages. Les composantes sont vérifiées par union-find et les montants par groupBy.
+
+Avec la version GraphFrames imposée, AQE est désactivé, le Driver dispose de 2 Go et les composantes prennent un checkpoint à chaque itération dans MinIO : ces réglages corrigent l'expansion du plan constatée lors du premier essai. Les checkpoints de graphe utilisent un identifiant distinct à chaque exécution ; aucun ancien checkpoint n'est effacé.
+
+### 5. Structured Streaming
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 5
+```
+
+Le script lance lui-même `producer.py --mode kafka --rate 20 --n 1200`, lit Kafka, parse avec le schéma explicite, affiche les événements en append et les comptes ville/statut en complete. Les JSON Kafka originaux sont archivés dans `lake/bronze/orders_raw/`. Le sink `text` conserve exactement le JSONL ; les fichiers portent l'extension `.txt`.
+
+Une sonde isolée envoie un événement à l'heure, attend l'avancement du watermark de 10 minutes puis envoie un événement à -15 minutes. Les assertions vérifient l'événement à l'heure, l'absence du retardé dans l'agrégat, `numRowsDroppedByWatermark`, plusieurs micro-batches et l'égalité Bronze/Kafka. Le retardé reste archivé dans Bronze. Un watermark seul ne filtre pas une écriture brute.
+
+### 6. Pipeline et reprise réelle
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run.ps1 -Part 6
+```
+
+Cette commande est une démonstration automatisée, pas un simple calcul batch. Elle archive Bronze, dédoublonne `(order_id,status)` avec watermark, enrichit par jointure stream-static et écrit Silver en Parquet partitionné par `city` et `date`. Gold lit Silver avec un autre checkpoint.
+
+- Tumbling 10 minutes : nombre et CA des DELIVERED, pour ne pas tripler le montant au fil des états.
+- Sliding 10 minutes / pas 5 minutes : CANCELLED / (DELIVERED + CANCELLED), par ville.
+- Session par livreur, inactivité de 5 minutes : durée observée dernier-premier et durée de fenêtre incluant les cinq minutes finales.
+
+Gold Delta est écrit par MERGE idempotent de valeurs absolues sur `(city,window_start,window_end)`, dans `lake/gold/kpi_city_10min/`. Le script affiche `DESCRIBE HISTORY`, arrête Silver/Gold pendant que le producteur émet 2 400 événements sur **deux minutes réelles**, puis reprend avec les mêmes checkpoints. Une seconde reprise sans entrée doit laisser les comptages inchangés.
+
+L'oracle de reprise relit les offsets et le watermark de chaque batch puis compare exactement les clés attendues à Silver. Il distingue les exclusions voulues (retards/doublons) d'une perte technique. Gold, sliding et sessions sont comparés à des calculs batch ou Python. Sliding/session utilisent des sinks mémoire en complete pour la démonstration ; seules Bronze, Silver et Gold sont durables.
+
+`dropDuplicates` avec une clé sans event_time, conformément à la consigne, n'évincera pas toutes les clés de façon bornée dans Spark 3.5. Une vraie production doit étudier `dropDuplicatesWithinWatermark` et la réconciliation des retards. Le PC local et le broker unique ne constituent pas une architecture haute disponibilité.
+
+### Contrôles complémentaires
+
+```powershell
+docker compose run --rm mc ls --recursive local/lake/
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group fastfood-p6-silver
+```
+
+Spark Structured Streaming ne committe pas ses offsets de progression comme un consumer Kafka classique. Un groupe absent ou sans offsets engagés est possible : la preuve de reprise est dans `lake/checkpoints/p6/silver/offsets/`, pas dans un CURRENT-OFFSET inventé. Ne jamais lancer deux requêtes Silver simultanées avec le même group.id ou checkpoint.
+
+## Soutenance : scénario de 10 minutes
+
+Préparer Docker, les fichiers de preuve et deux terminaux dans le projet. Pour la démonstration interactive :
+
+```powershell
+# Terminal A : pipeline permanent, checkpoints existants conservés
+docker compose exec -T jupyter /opt/jupyter/bin/python -u /opt/project/scripts/06_pipeline.py --live
+
+# Terminal B : flux réel de test (Ctrl+C pour arrêter)
+docker compose exec -T jupyter /opt/jupyter/bin/python -u /opt/project/producer.py --mode kafka --rate 20
+```
+
+| Temps | Démonstration / commentaire |
+|---|---|
+| 0:00–1:00 | Présenter les données synthétiques, l'architecture et les deux Workers dans Spark Master. |
+| 1:00–2:00 | Montrer topic à trois partitions, lake et chemins Bronze/Silver/Gold. Démarrer A puis B. |
+| 2:00–3:00 | Montrer CA/panier moyen et DAG RDD : lazy, action, shuffle, lineage. |
+| 3:00–4:00 | Montrer explain(True), BroadcastHashJoin, comparaison UDF/native et Parquet partitionné. |
+| 4:00–5:00 | Montrer PageRank, composantes et recommandation ; distinguer popularité et volume. |
+| 5:00–6:00 | Observer les micro-batches/offsets du terminal A ; montrer la preuve du retard de 15 minutes. |
+| 6:00–8:00 | Arrêter A avec Ctrl+C, laisser B tourner deux minutes ; expliquer les trois fenêtres et les checkpoints. |
+| 8:00–9:00 | Relancer A avec la même commande ; observer la reprise puis Gold et son historique via les preuves/commande batch. |
+| 9:00–10:00 | Résumer exactement-once, exclusions du watermark et limites ; arrêter B puis A proprement. |
+
+La durée de démarrage Spark dépend du PC : préparer les interfaces et les captures comme secours, sans les présenter comme une exécution en direct.
+
+## Livrables et preuves
+
+`evidence/` contient les résultats JSON, les plans, les captures légendées et les sorties de contrôle. Les captures terminal sont des mises en page de sorties réellement enregistrées ; leur source est indiquée. `scripts/capture.py` photographie les pages Spark avec Edge en mode headless ; `scripts/evidence_page.py` rend les sorties texte.
+
+Le générateur `scripts/build_report.py` produit `livrables/Rapport_FastFood_ma.pdf` seulement lorsque les six parties ont leurs résultats réels. Pour le régénérer sur Windows : `python -m pip install reportlab pypdf pillow`, puis `python scripts/build_report.py`. Les captures nécessitent `python -m pip install playwright` et Microsoft Edge.
+
+## Préservation des données
+
+`.env`, `data/`, `runtime/`, les journaux volumineux, checkpoints et notebooks exécutés sont hors Git. Les volumes `kafka-data` et `minio-data` gardent les données. Aucun `down -v`, `prune`, suppression de checkpoint ou réécriture Git ne fait partie des commandes normales. Pour arrêter sans supprimer : `docker compose stop` ; pour reprendre : `docker compose up -d --wait`.
+
+## Références
+
+- Sujet local : Projet_EcosystemeBigData2.pdf.
+- [Spark 3.5.7 Structured Streaming](https://spark.apache.org/docs/3.5.7/structured-streaming-programming-guide.html)
+- [Spark 3.5.7 Kafka](https://spark.apache.org/docs/3.5.7/structured-streaming-kafka-integration.html)
+- [Compatibilité Delta / Spark](https://docs.delta.io/releases/)
+- [Delta streaming](https://docs.delta.io/delta-streaming/)
+- [GraphFrames](https://graphframes.io/)

@@ -1,0 +1,35 @@
+{
+  "app_id": "app-20261206143907-0000",
+  "synthetic": true,
+  "producer_events": 1200,
+  "bronze_lines": 1202,
+  "console_data_batches": 11,
+  "on_time": {
+    "restaurant_id": "R-001",
+    "customer_id": "C-TEST",
+    "city": "Casablanca",
+    "status": "CREATED",
+    "amount_mad": 50.0,
+    "items_count": 1,
+    "distance_km": 1.0,
+    "courier_id": "L-TEST",
+    "order_id": "TEST-WM-f6c009ef-ONTIME",
+    "event_time": "2026-12-06T14:40:50.023101+00:00"
+  },
+  "late_event": {
+    "restaurant_id": "R-001",
+    "customer_id": "C-TEST",
+    "city": "Casablanca",
+    "status": "CREATED",
+    "amount_mad": 50.0,
+    "items_count": 1,
+    "distance_km": 1.0,
+    "courier_id": "L-TEST",
+    "order_id": "TEST-WM-f6c009ef-LATE15",
+    "event_time": "2026-12-06T14:25:50.023101+00:00"
+  },
+  "watermark_before_late": "2026-12-06T14:30:50.023Z",
+  "late_dropped": 1,
+  "late_absent_from_result": true,
+  "bronze_matches_kafka": true
+}
